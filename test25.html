@@ -1,1 +1,36 @@
-test
+<table bgcolor="DDDDDD" border="1" cellpadding="0" cellspacing="2" width="640">
+				<tbody>
+					<tr>
+						<td width="640"><script language="javascript">
+var refreshrate=20;                 //SECONDS BETWEEN REFRESH
+var image="fogcam2.jpg";     //IMAGE NAME
+var imgheight=480;                   //IMAGE HEIGHT
+var imgwidth=640;                 //IMAGE WIDTH
+function refresh(){
+document.images["pic"].src=image+"?"+new Date();
+setTimeout('refresh()', refreshrate*1000);}
+document.write('<IMG SRC="'+image+'" ALT="Fogcam image" NAME="pic" ID="pic" WIDTH="'+imgwidth+'" HEIGHT="'+imgheight+'" STYLE="border: 0px;">');
+if(document.images)window.onload=refresh;
+</script><img src="fogcam2.jpg?Sat Nov 28 2026 16:47:00 GMT-0800 (Pacific Standard Time)" alt="Fogcam image" name="pic" id="pic" width="640" height="480" style="border: 0px;"></td>
+					</tr>
+					<tr class="caption">
+						<td>FogCam! at San Francisco State University. Updates every 20 seconds.</td>
+					</tr>
+				</tbody>
+			</table>
+
+<tbody>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
