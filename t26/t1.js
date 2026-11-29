@@ -95,4 +95,15 @@ https://www.tooplate.com/view/2165-neon-carbon
     uptimeEl.textContent = h + ':' + m + ':' + s + ' session';
   }, 1000);
 
+	function updateFogcamImage() {
+  const img = document.getElementById('fogcam-image');
+  img.src = 'https://www.fogcam.org/image.jpg?t=' + new Date().getTime();
+}
+
+// Update every 30 seconds (adjust as needed)
+setInterval(updateFogcamImage, 30000);
+
+// Initial load
+updateFogcamImage();
+
 })();
