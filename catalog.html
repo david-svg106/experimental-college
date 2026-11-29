@@ -6,33 +6,42 @@
   
     
     <title>EXCO SP27 Catalog</title>
-  <style>
-    /* Global layout */
+<style>
+    /* ---- Global layout ---- */
     body {
         margin: 0;
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
         line-height: 1.6;
         background-color: #171717;          /* dark background */
         color: #f0f0f0;                     /* light text */
+        display: flex;
+        justify-content: center;            /* center the column horizontally */
     }
 
+    /* ---- Centered page container ---- */
     .content {
-        max-width: 800px;
-        margin: 40px auto;
+        max-width: 800px;                    /* width of the column */
+        width: 100%;
+        margin: 40px auto;                  /* vertical spacing */
         padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;                /* center child sections */
     }
 
-    /* Header */
+    /* ---- Header ---- */
     h1 {
         text-align: center;
         font-size: 2.5rem;
-        color: #F54927;                     /* primary accent */
+        color: #F54927;
         margin-bottom: 1rem;
+        width: 100%;
     }
 
-    /* Navbar */
+    /* ---- Navbar ---- */
     .navbar {
         background-color: #333;
+        width: 100%;
         display: flex;
         justify-content: center;
         padding: 0.5rem 0;
@@ -48,14 +57,16 @@
         background-color: #575757;
     }
 
-    /* Sections (course cards) */
+    /* ---- Course cards (sections) ---- */
     section {
-        background: #222;                    /* slightly lighter than body */
+        background: #222;
         border-radius: 8px;
         padding: 1.5rem;
         margin-bottom: 2rem;
-        border-left: 4px solid #F54927;      /* accent stripe */
+        border-left: 4px solid #F54927;
         box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        width: 100%;                       /* fill the .content column */
+        max-width: 760px;
     }
 
     h2 {
@@ -71,12 +82,13 @@
         color: #ddd;
     }
 
-    /* Responsive tweaks */
+    /* ---- Responsive tweaks ---- */
     @media (max-width: 600px) {
         h1 { font-size: 2rem; }
         h2 { font-size: 1.5rem; }
         .navbar a { padding: 0.5rem 1rem; }
     }
+</style>
 </style>
 </head>
 <body style: "background_color: #F54927;">
