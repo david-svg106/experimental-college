@@ -8,9 +8,30 @@
   <title> Ethnopharmacology </title>
 
   <style>
-.text {
-  max-width: 100%;
+.section-heading > *,
+.overview-grid > *,
+.module > *,
+.instructor > *,
+.field-content,
+.enroll > * {
+  min-width: 0;
+}
+
+body {
   overflow-wrap: anywhere;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 620px) {
+  h1, h2, h3, p {
+    white-space: normal;
+    max-width: 100%;
+  }
 }
     :root {
       color-scheme: dark;
