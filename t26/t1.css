@@ -632,7 +632,7 @@ body::after {
   border: 2px solid transparent;
   border-top-color: var(--cyan);
   border-right-color: var(--cyan);
-  animation: spin-ring 3s linear infinite;
+  animation: spin-ring 10s linear infinite;
 }
 
 @keyframes spin-ring {
