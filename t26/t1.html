@@ -240,36 +240,103 @@
         <div class="scan-overlay">
           <div class="scan-line"></div>
         </div>
-    <style>
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+
+  <style>
         .fogcam-container {
-            max-width: 640px;
-            margin: 0 auto;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
             text-align: center;
+            background-color: #f9f9f9;
         }
         .fogcam-image {
-            width: 100%;
+            max-width: 100%;
             height: auto;
-            border: 1px solid #ddd;
+            border: 2px solid #333;
             border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
         }
-        .fogcam-caption {
-            font-style: italic;
-            color: #666;
-            margin-top: 8px;
+        .fogcam-info {
+            margin-top: 15px;
+            font-family: Arial, sans-serif;
+            color: #555;
+        }
+        .refresh-info {
+            font-size: 0.9em;
+            color: #777;
+            margin-top: 5px;
         }
     </style>
+</head>
 <body>
     <div class="fogcam-container">
         <h2>Live Fogcam Image</h2>
         <img
+            id="fogcamImage"
             src="https://fogcam.org/fogcam.jpg"
             alt="Live Fogcam Image"
             class="fogcam-image"
             onerror="this.src='https://fogcam.org/static/fallback.jpg'"
         >
-        <p class="fogcam-caption">Image from <a href="https://fogcam.org" target="_blank">fogcam.org</a></p>
+        <div class="fogcam-info">
+            <p>Image from <a href="https://fogcam.org" target="_blank" rel="noopener noreferrer">fogcam.org</a></p>
+            <p class="refresh-info">Auto-refreshes every 60 seconds</p>
+        </div>
     </div>
+
+    <script>
+        // Function to refresh the image
+        function refreshFogcamImage() {
+            const img = document.getElementById('fogcamImage');
+            // Add timestamp to force refresh
+            img.src = 'https://fogcam.org/fogcam.jpg?t=' + new Date().getTime();
+        }
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up auto-refresh every 60 seconds
+            setInterval(refreshFogcamImage, 60000);
+        });
+    </script>
 </body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
         
         <div class="scan-text"><span></span> SCANNING</div>
         <div class="scan-coords">
