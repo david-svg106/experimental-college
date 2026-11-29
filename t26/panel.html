@@ -3,79 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Intro to Science // Explore. Experiment. Discover.</title>
+<title>Intro to Science | Explore. Experiment. Discover.</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: rgba(16, 24, 42, 0.7);
-    --text: #e6f1ff;
-    --muted: #8892b0;
-    --teal: #00e5c3;
-    --violet: #a855f7;
-    --orange: #ff8a3d;
-    --pink: #ff4d9d;
+    --bg: #05070d;
+    --surface: rgba(255, 255, 255, 0.035);
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #eef2ff;
+    --muted: #8b93a7;
+    --accent: #7c9cff;
+    --accent-2: #5eead4;
+    --accent-3: #c084fc;
+    --warm: #fb923c;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    line-height: 1.65;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
-
-  h1, h2, h3 { font-weight: 800; line-height: 1.15; }
-
+  h1, h2, h3 { line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; }
   a { color: inherit; text-decoration: none; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
 
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  /* Background atmosphere */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
 
   /* Navigation */
   nav {
     position: fixed;
-    top: 0; left: 0; right: 0;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 100;
-    backdrop-filter: blur(12px);
-    background: rgba(7, 11, 20, 0.6);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  nav .container {
+    width: min(960px, calc(100% - 32px));
+    padding: 10px 10px 10px 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 64px;
-  }
-  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.5px; }
-  .brand span { color: var(--teal); }
-  nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.95rem; color: var(--muted); }
-  nav ul a:hover { color: var(--teal); }
-
-  .btn {
-    display: inline-block;
-    padding: 14px 28px;
     border-radius: 999px;
-    font-weight: 700;
-    font-size: 1rem;
-    border: none;
+    background: rgba(12, 16, 28, 0.6);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .brand { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.01em; }
+  .brand em { font-style: normal; color: var(--accent-2); }
+  nav ul { display: flex; gap: 6px; list-style: none; }
+  nav ul a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    transition: color 0.2s, background 0.2s;
+  }
+  nav ul a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.3s var(--ease), background 0.3s, border-color 0.3s;
   }
   .btn-primary {
-    background: linear-gradient(135deg, var(--teal), var(--violet));
-    color: #05080f;
-    box-shadow: 0 8px 30px rgba(0, 229, 195, 0.3);
+    background: var(--text);
+    color: #05070d;
   }
-  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(168, 85, 247, 0.4); }
-  .btn-ghost {
-    border: 1px solid rgba(255,255,255,0.2);
+  .btn-primary:hover { transform: translateY(-2px); background: #fff; }
+  .btn-outline {
+    background: transparent;
+    border-color: var(--border);
     color: var(--text);
-    margin-left: 12px;
   }
-  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .btn svg { width: 16px; height: 16px; }
 
   /* Hero */
   .hero {
@@ -83,308 +109,434 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding-top: 80px;
+    padding: 140px 0 100px;
+    z-index: 1;
     overflow: hidden;
   }
-  #particles {
+  .hero-mesh {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
+    inset: -20%;
+    background:
+      radial-gradient(40% 40% at 20% 30%, rgba(124,156,255,0.18), transparent 70%),
+      radial-gradient(35% 35% at 80% 20%, rgba(192,132,252,0.14), transparent 70%),
+      radial-gradient(30% 30% at 60% 90%, rgba(94,234,212,0.10), transparent 70%);
+    filter: blur(20px);
+    animation: drift 18s ease-in-out infinite alternate;
+    z-index: -1;
   }
-  .hero-glow {
-    position: absolute;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.35;
-    z-index: 0;
+  @keyframes drift {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(-2%, 3%, 0) scale(1.05); }
   }
-  .glow-1 { background: var(--teal); top: -200px; left: -150px; }
-  .glow-2 { background: var(--violet); bottom: -250px; right: -150px; }
 
-  .hero-content { position: relative; z-index: 1; max-width: 760px; }
-
-  .eyebrow {
-    display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid rgba(0, 229, 195, 0.4);
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 8px;
     border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
     font-size: 0.8rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--teal);
-    margin-bottom: 24px;
+    color: var(--muted);
+    margin-bottom: 28px;
   }
-
+  .pill b {
+    background: var(--accent);
+    color: #05070d;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
   .hero h1 {
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    margin-bottom: 22px;
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    margin-bottom: 26px;
+    font-weight: 800;
   }
-  .gradient-text {
-    background: linear-gradient(90deg, var(--teal), var(--violet), var(--pink));
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-3) 50%, var(--warm) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .hero p {
-    font-size: 1.2rem;
+  .hero p.lead {
+    font-size: 1.15rem;
     color: var(--muted);
-    max-width: 580px;
-    margin-bottom: 36px;
+    max-width: 520px;
+    margin-bottom: 38px;
   }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  .hero-stats {
-    display: flex;
-    gap: 40px;
-    margin-top: 56px;
-    flex-wrap: wrap;
+  /* Countdown card */
+  .countdown {
+    padding: 32px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
   }
-  .stat strong {
+  .countdown .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .countdown h3 { font-size: 1.4rem; margin-bottom: 26px; }
+  .units {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .unit-box {
+    text-align: center;
+    padding: 18px 6px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+  }
+  .unit-box strong {
     display: block;
     font-size: 2rem;
-    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
-  .stat span { font-size: 0.9rem; color: var(--muted); }
+  .unit-box span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .countdown .meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+  }
 
   /* Sections */
-  section { padding: 110px 0; position: relative; }
-  .section-label {
-    color: var(--teal);
-    font-size: 0.85rem;
-    letter-spacing: 2px;
+  section { position: relative; z-index: 1; padding: 120px 0; }
+  .eyebrow {
+    font-size: 0.78rem;
     text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 12px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
   }
-  .section-title { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 16px; }
-  .section-sub { color: var(--muted); max-width: 620px; margin-bottom: 56px; font-size: 1.05rem; }
+  .section-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 16px; }
+  .section-sub { color: var(--muted); max-width: 560px; font-size: 1.05rem; margin-bottom: 60px; }
+  .section-head { margin-bottom: 0; }
 
-  /* Topics */
-  .grid-3 {
+  /* Bento topics grid */
+  .bento {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(200px, auto);
+    gap: 18px;
   }
-  .card {
-    background: var(--panel);
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 18px;
-    padding: 32px;
-    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-    backdrop-filter: blur(6px);
+  .tile {
+    position: relative;
+    padding: 34px;
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
+    isolation: isolate;
   }
-  .card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(0, 229, 195, 0.4);
-    box-shadow: 0 20px 50px rgba(0, 229, 195, 0.08);
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(124,156,255,0.12), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: -1;
   }
-  .icon {
-    width: 56px; height: 56px;
-    border-radius: 14px;
+  .tile:hover::before { opacity: 1; }
+  .tile:hover { border-color: rgba(255,255,255,0.18); transform: translateY(-4px); }
+  .tile.wide { grid-column: span 2; }
+  .tile.tall { grid-row: span 2; }
+  .tile-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
     display: grid;
     place-items: center;
-    font-size: 1.7rem;
-    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 26px;
+    color: var(--text);
   }
-  .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-  .card p { color: var(--muted); font-size: 0.97rem; }
-
-  .bg-teal { background: rgba(0, 229, 195, 0.12); }
-  .bg-violet { background: rgba(168, 85, 247, 0.12); }
-  .bg-orange { background: rgba(255, 138, 61, 0.12); }
-  .bg-pink { background: rgba(255, 77, 157, 0.12); }
+  .tile-icon svg { width: 22px; height: 22px; }
+  .tile h3 { font-size: 1.35rem; margin-bottom: 10px; }
+  .tile p { color: var(--muted); font-size: 0.96rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tag-list span {
+    font-size: 0.78rem;
+    padding: 5px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
 
   /* Timeline */
-  .timeline-section { background: linear-gradient(180deg, transparent, rgba(168,85,247,0.05), transparent); }
-  .timeline { position: relative; max-width: 780px; margin: 0 auto; }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
   .timeline::before {
     content: "";
     position: absolute;
-    left: 22px; top: 0; bottom: 0;
-    width: 2px;
-    background: linear-gradient(var(--teal), var(--violet), var(--pink));
+    top: 14px; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--warm));
+    opacity: 0.6;
   }
-  .unit {
-    position: relative;
-    padding-left: 70px;
-    margin-bottom: 44px;
-  }
-  .unit::before {
-    content: attr(data-week);
+  .phase { padding: 52px 26px 0 0; position: relative; }
+  .phase::before {
+    content: "";
     position: absolute;
-    left: 0; top: 0;
-    width: 46px; height: 46px;
+    top: 8px; left: 0;
+    width: 13px; height: 13px;
     border-radius: 50%;
     background: var(--bg);
-    border: 2px solid var(--teal);
-    display: grid;
-    place-items: center;
-    font-size: 0.7rem;
-    font-weight: 800;
-    color: var(--teal);
-    box-shadow: 0 0 20px rgba(0,229,195,0.3);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 18px rgba(124,156,255,0.5);
   }
-  .unit h3 { font-size: 1.35rem; margin-bottom: 6px; }
-  .unit p { color: var(--muted); }
+  .phase .phase-num {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .phase h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .phase p { color: var(--muted); font-size: 0.93rem; }
 
   /* Labs */
+  .labs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
   .lab {
-    position: relative;
-    overflow: hidden;
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.5s var(--ease), border-color 0.4s;
   }
-  .lab .tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 6px;
-    margin-bottom: 14px;
-    background: rgba(255,255,255,0.06);
-    color: var(--teal);
+  .lab:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.18); }
+  .lab-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .lab-domain { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
+  .lab h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .lab p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; }
+  .difficulty {
+    margin-top: 26px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
   }
-  .lab .meter {
-    margin-top: 18px;
-    height: 6px;
-    border-radius: 3px;
-    background: rgba(255,255,255,0.08);
-    overflow: hidden;
+  .bars { display: flex; gap: 4px; }
+  .bars i {
+    width: 22px; height: 4px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.1);
   }
-  .lab .meter span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, var(--teal), var(--violet));
-    width: 0;
-    transition: width 1.2s ease;
-  }
+  .bars i.on { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
 
   /* Teacher */
   .teacher {
     display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 48px;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
     align-items: center;
   }
-  .avatar {
-    width: 220px; height: 220px;
-    border-radius: 50%;
-    background: conic-gradient(var(--teal), var(--violet), var(--pink), var(--orange), var(--teal));
-    padding: 5px;
-    animation: spin 8s linear infinite;
-  }
-  .avatar-inner {
-    width: 100%; height: 100%;
-    border-radius: 50%;
-    background: var(--bg);
+  .portrait {
+    aspect-ratio: 4 / 5;
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(94,234,212,0.35), transparent 45%),
+      radial-gradient(circle at 75% 80%, rgba(192,132,252,0.35), transparent 50%),
+      #0d1220;
+    border: 1px solid var(--border);
     display: grid;
     place-items: center;
-    font-size: 5rem;
-    animation: spin 8s linear infinite reverse;
+    position: relative;
+    overflow: hidden;
   }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .teacher h3 { font-size: 1.8rem; margin-bottom: 8px; }
-  .teacher .role { color: var(--violet); font-weight: 700; margin-bottom: 18px; }
+  .portrait svg { width: 45%; height: auto; opacity: 0.85; }
+  .portrait .caption {
+    position: absolute;
+    bottom: 18px; left: 18px; right: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(5,7,13,0.6);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+  }
+  .portrait .caption b { display: block; font-size: 1rem; }
+  .teacher blockquote {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    margin-bottom: 28px;
+  }
   .teacher p { color: var(--muted); margin-bottom: 14px; }
+  .stats-row {
+    display: flex;
+    gap: 36px;
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .stats-row strong { display: block; font-size: 1.8rem; }
+  .stats-row span { font-size: 0.85rem; color: var(--muted); }
 
   /* Signup */
   .signup {
-    background: linear-gradient(135deg, rgba(0,229,195,0.12), rgba(168,85,247,0.12));
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 28px;
-    padding: 64px 48px;
+    position: relative;
+    padding: 80px 56px;
+    border-radius: 32px;
+    background: linear-gradient(160deg, rgba(124,156,255,0.12), rgba(192,132,252,0.06) 50%, rgba(251,146,60,0.06));
+    border: 1px solid var(--border);
+    overflow: hidden;
     text-align: center;
   }
-  .signup h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 14px; }
-  .signup p { color: var(--muted); margin-bottom: 34px; }
+  .signup::after {
+    content: "";
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,234,212,0.18), transparent 70%);
+    top: -200px; right: -150px;
+    pointer-events: none;
+  }
+  .signup h2 { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin-bottom: 14px; }
+  .signup > p { color: var(--muted); margin-bottom: 38px; }
   form {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     justify-content: center;
     flex-wrap: wrap;
-    max-width: 560px;
+    max-width: 620px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
-  input[type=email], input[type=text] {
+  input {
     flex: 1;
     min-width: 200px;
-    padding: 14px 20px;
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: rgba(7,11,20,0.7);
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(5,7,13,0.6);
     color: var(--text);
-    font-size: 1rem;
-    font-family: inherit;
+    font: inherit;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,229,195,0.2); }
-  .form-msg { margin-top: 18px; color: var(--teal); font-weight: 600; min-height: 24px; }
+  input::placeholder { color: #5b6378; }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(124,156,255,0.15); }
+  .form-msg { margin-top: 20px; color: var(--accent-2); font-weight: 500; min-height: 26px; position: relative; z-index: 1; }
 
   /* Footer */
   footer {
-    border-top: 1px solid rgba(255,255,255,0.06);
-    padding: 40px 0;
+    position: relative;
+    z-index: 1;
+    padding: 44px 0;
+    border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
-  footer .container {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
 
-  /* Reveal animation */
+  /* Reveal */
   .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
   }
   .reveal.visible { opacity: 1; transform: none; }
 
   /* Responsive */
-  @media (max-width: 800px) {
+  @media (max-width: 960px) {
+    .hero-grid, .teacher { grid-template-columns: 1fr; gap: 50px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .tile.wide, .tile.tall { grid-column: span 2; grid-row: auto; }
+    .labs { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .timeline::before { display: none; }
     nav ul { display: none; }
-    .teacher { grid-template-columns: 1fr; text-align: center; }
-    .avatar { margin: 0 auto; }
-    .signup { padding: 48px 24px; }
-    .btn-ghost { margin: 12px 0 0 0; display: inline-block; }
+  }
+  @media (max-width: 600px) {
+    .bento { grid-template-columns: 1fr; }
+    .tile.wide, .tile.tall { grid-column: auto; }
+    .timeline { grid-template-columns: 1fr; }
+    .signup { padding: 56px 24px; }
+    .stats-row { gap: 22px; flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="container">
-    <div class="brand">SCI<span>.</span>LAB 101</div>
-    <ul>
-      <li><a href="#topics">Topics</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#labs">Labs</a></li>
-      <li><a href="#teacher">Teacher</a></li>
-      <li><a href="#signup">Sign Up</a></li>
-    </ul>
-  </div>
+  <div class="brand">Intro to Science<em>.</em></div>
+  <ul>
+    <li><a href="#topics">Topics</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#labs">Labs</a></li>
+    <li><a href="#teacher">Instructor</a></li>
+  </ul>
+  <a href="#signup" class="btn btn-primary" style="padding:10px 18px;font-size:0.88rem;">Enroll</a>
 </nav>
 
 <header class="hero">
-  <canvas id="particles"></canvas>
-  <div class="hero-glow glow-1"></div>
-  <div class="hero-glow glow-2"></div>
-  <div class="container">
-    <div class="hero-content">
-      <span class="eyebrow">Fall Semester · Grades 9–10</span>
-      <h1>Ask <span class="gradient-text">why</span>.<br>Then go find out.</h1>
-      <p>Welcome to Intro to Science. This class is hands-on from day one: you'll build circuits, grow crystals, track planets, and run experiments that test your own ideas.</p>
-      <a href="#signup" class="btn btn-primary">Join the Class</a>
-      <a href="#topics" class="btn btn-ghost">Explore Topics</a>
+  <div class="hero-mesh"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="pill"><b>Open</b> Fall Semester · Grades 9 to 10</div>
+      <h1>Ask <span class="text-gradient">why.</span><br>Then test it.</h1>
+      <p class="lead">A hands-on science course built around real experiments. You'll design investigations, collect your own data, and defend your conclusions with evidence.</p>
+      <div class="cta-row">
+        <a href="#signup" class="btn btn-primary">Join the class
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#topics" class="btn btn-outline">Explore the syllabus</a>
+      </div>
+    </div>
 
-      <div class="hero-stats">
-        <div class="stat"><strong>12</strong><span>Weeks of experiments</span></div>
-        <div class="stat"><strong>8</strong><span>Hands-on labs</span></div>
-        <div class="stat"><strong>1</strong><span>Science fair project</span></div>
+    <div class="countdown">
+      <div class="label">First day of class</div>
+      <h3>Monday, January 11, 2027</h3>
+      <div class="units">
+        <div class="unit-box"><strong id="d">00</strong><span>Days</span></div>
+        <div class="unit-box"><strong id="h">00</strong><span>Hours</span></div>
+        <div class="unit-box"><strong id="m">00</strong><span>Min</span></div>
+        <div class="unit-box"><strong id="s">00</strong><span>Sec</span></div>
+      </div>
+      <div class="meta">
+        <span>Room 214</span>
+        <span>Period 3 · 9:15 AM</span>
       </div>
     </div>
   </div>
@@ -392,59 +544,86 @@
 
 <section id="topics">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label">What You'll Study</div>
-      <h2 class="section-title">Four big ideas. Endless questions.</h2>
-      <p class="section-sub">Every unit starts with a puzzle and ends with you explaining the answer in your own words.</p>
+    <div class="reveal section-head">
+      <div class="eyebrow">Curriculum</div>
+      <h2 class="section-title">Four disciplines.<br>One way of thinking.</h2>
+      <p class="section-sub">Every unit opens with a question you can't answer yet and closes with you explaining the answer in your own words.</p>
     </div>
-    <div class="grid-3">
-      <div class="card reveal">
-        <div class="icon bg-teal">⚛️</div>
-        <h3>Matter & Energy</h3>
-        <p>Why does ice float? How do atoms bond? You'll test states of matter and watch energy move from one form to another.</p>
+
+    <div class="bento">
+      <div class="tile wide reveal">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/></svg>
+        </div>
+        <h3>Matter and Energy</h3>
+        <p>Why does ice float while most solids sink? You'll measure density, observe phase changes, and trace how energy moves between systems.</p>
+        <div class="tag-list"><span>Density</span><span>Phase change</span><span>Thermal energy</span><span>Atomic structure</span></div>
       </div>
-      <div class="card reveal">
-        <div class="icon bg-violet">🧬</div>
+
+      <div class="tile tall reveal">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        </div>
+        <h3>Chemistry</h3>
+        <p>Reactions, solutions, and the rules atoms follow when they bond. Expect to balance equations and then watch them happen in the lab.</p>
+        <div class="tag-list"><span>Reactions</span><span>Solubility</span><span>Bonding</span></div>
+      </div>
+
+      <div class="tile reveal">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9z"/><path d="M3 12h18"/></svg>
+        </div>
         <h3>Life Science</h3>
-        <p>Cells, genetics, and ecosystems. Study a pond sample under a microscope and trace how traits pass from parents to offspring.</p>
+        <p>Cells, heredity, and ecosystems, studied up close with microscopes and field samples.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon bg-orange">🌍</div>
-        <h3>Earth & Space</h3>
-        <p>Plate tectonics, weather systems, and the night sky. Build a model of the solar system and track real planets across the sky.</p>
+
+      <div class="tile reveal">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20h16"/><path d="M6 20c0-6 3-11 10-14"/><path d="M14 6l4 0 0 4"/></svg>
+        </div>
+        <h3>Forces and Motion</h3>
+        <p>Newton's laws applied to ramps, pendulums, and rockets. Predict first, then measure.</p>
       </div>
-      <div class="card reveal">
-        <div class="icon bg-pink">⚡</div>
-        <h3>Forces & Motion</h3>
-        <p>Newton's laws in action. Design a rocket, a ramp, or a pendulum and predict how it will move before you launch it.</p>
+
+      <div class="tile wide reveal">
+        <div class="tile-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+        </div>
+        <h3>Earth and Space</h3>
+        <p>Plate tectonics, weather systems, and the night sky. You'll build a scale model of the solar system and track planets across several weeks of observation.</p>
+        <div class="tag-list"><span>Plate tectonics</span><span>Weather</span><span>Astronomy</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="journey" class="timeline-section">
+<section id="journey">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label">The Journey</div>
-      <h2 class="section-title">Twelve weeks, four missions.</h2>
-      <p class="section-sub">Here's how the semester unfolds. Dates and details will be posted on the class portal.</p>
+    <div class="reveal section-head">
+      <div class="eyebrow">Semester Map</div>
+      <h2 class="section-title">Twelve weeks.<br>Four missions.</h2>
+      <p class="section-sub">Dates and deadlines live on the class portal. This is the arc of the course.</p>
     </div>
     <div class="timeline">
-      <div class="unit reveal" data-week="W1–3">
-        <h3>Mission 1: The Scientific Method</h3>
-        <p>Learn to write testable hypotheses, control variables, and record data like a real researcher. Your first mini-experiment ends the unit.</p>
+      <div class="phase reveal">
+        <div class="phase-num">Weeks 1 to 3</div>
+        <h3>The Scientific Method</h3>
+        <p>Write testable hypotheses, control variables, and keep a research notebook. Ends with a mini experiment of your own design.</p>
       </div>
-      <div class="unit reveal" data-week="W4–6">
-        <h3>Mission 2: Matter in Motion</h3>
-        <p>Investigate density, phase changes, and simple machines. Lab report #1 is due at the end of this mission.</p>
+      <div class="phase reveal">
+        <div class="phase-num">Weeks 4 to 6</div>
+        <h3>Matter in Motion</h3>
+        <p>Density, phase changes, and simple machines. Lab Report 1 is due at the close.</p>
       </div>
-      <div class="unit reveal" data-week="W7–9">
-        <h3>Mission 3: Life Under the Lens</h3>
-        <p>Microscopes, cells, and ecosystems. Build a mini terrarium and monitor how it changes over three weeks.</p>
+      <div class="phase reveal">
+        <div class="phase-num">Weeks 7 to 9</div>
+        <h3>Life Under the Lens</h3>
+        <p>Microscopy and ecosystems. You'll build a terrarium and log its changes for three weeks.</p>
       </div>
-      <div class="unit reveal" data-week="W10–12">
-        <h3>Mission 4: Science Fair</h3>
-        <p>Design your own investigation, present your findings, and show off your work to classmates and families.</p>
+      <div class="phase reveal">
+        <div class="phase-num">Weeks 10 to 12</div>
+        <h3>Science Fair</h3>
+        <p>Run an investigation you choose, then present it to classmates and families.</p>
       </div>
     </div>
   </div>
@@ -452,46 +631,59 @@
 
 <section id="labs">
   <div class="container">
-    <div class="reveal">
-      <div class="section-label">Lab Preview</div>
-      <h2 class="section-title">Build it. Break it. Understand it.</h2>
-      <p class="section-sub">Hover over a lab to see its difficulty. Each one is designed to be done in a single class period.</p>
+    <div class="reveal section-head">
+      <div class="eyebrow">Lab Preview</div>
+      <h2 class="section-title">Build it. Break it.<br>Understand why.</h2>
+      <p class="section-sub">Each lab fits in a single class period and is rated by difficulty.</p>
     </div>
-    <div class="grid-3">
-      <div class="card lab reveal">
-        <span class="tag">Chemistry</span>
-        <h3>Crystal Growing</h3>
-        <p>Dissolve salt in hot water, suspend a string, and watch crystals form overnight. Learn about saturation and solubility.</p>
-        <div class="meter"><span data-level="30"></span></div>
-      </div>
-      <div class="card lab reveal">
-        <span class="tag">Physics</span>
-        <h3>Egg Drop Challenge</h3>
-        <p>Design a protective shell that keeps an egg intact from the second story. Test your engineering against gravity.</p>
-        <div class="meter"><span data-level="60"></span></div>
-      </div>
-      <div class="card lab reveal">
-        <span class="tag">Biology</span>
-        <h3>Pond Water Microscopy</h3>
-        <p>Collect a sample from the schoolyard and identify the tiny organisms swimming inside it. Sketch what you see.</p>
-        <div class="meter"><span data-level="45"></span></div>
-      </div>
+    <div class="labs">
+      <article class="lab reveal">
+        <div class="lab-top"><span class="lab-domain">Chemistry</span></div>
+        <h3>Crystal Growth</h3>
+        <p>Saturate a solution, suspend a seed string, and observe crystals forming overnight. Covers solubility and saturation.</p>
+        <div class="difficulty">Difficulty
+          <div class="bars"><i class="on"></i><i class="on"></i><i></i></div>
+        </div>
+      </article>
+      <article class="lab reveal">
+        <div class="lab-top"><span class="lab-domain">Physics</span></div>
+        <h3>Egg Drop Engineering</h3>
+        <p>Design a protective structure that keeps an egg intact when dropped from the second floor. Iterate using impact data.</p>
+        <div class="difficulty">Difficulty
+          <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div>
+      </article>
+      <article class="lab reveal">
+        <div class="lab-top"><span class="lab-domain">Biology</span></div>
+        <h3>Pond Water Survey</h3>
+        <p>Sample water from the schoolyard, identify the organisms under a microscope, and sketch what you find.</p>
+        <div class="difficulty">Difficulty
+          <div class="bars"><i class="on"></i><i></i><i></i></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section id="teacher">
-  <div class="container">
-    <div class="teacher reveal">
-      <div class="avatar">
-        <div class="avatar-inner">🔬</div>
-      </div>
-      <div>
-        <div class="section-label">Your Instructor</div>
-        <h3>Ms. Jordan Reyes</h3>
-        <div class="role">Science Teacher · 12 years in the classroom</div>
-        <p>I believe the best science happens when someone is curious enough to ask a question nobody has answered yet. My classroom is loud, messy, and full of experiments that don't always work the first time.</p>
-        <p>Failed experiments count as data here. Bring your questions, your wild ideas, and your willingness to be wrong.</p>
+  <div class="container teacher">
+    <div class="portrait reveal">
+      <svg viewBox="0 0 120 120" fill="none" stroke="#eef2ff" stroke-width="1.2">
+        <path d="M46 20h28M50 20v26L34 80a10 10 0 0 0 9 15h34a10 10 0 0 0 9-15L70 46V20"/>
+        <path d="M40 72h40"/>
+        <circle cx="52" cy="84" r="3"/><circle cx="66" cy="90" r="2"/><circle cx="60" cy="78" r="1.5"/>
+      </svg>
+      <div class="caption"><b>Ms. Jordan Reyes</b>Lead Instructor · 12 years teaching</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Your Instructor</div>
+      <blockquote>"Failed experiments are data. Ask the question first, the answer second."</blockquote>
+      <p>Most of my students arrive believing science is a list of facts to memorize. My goal is to show them it is a method for finding things out, and that a wrong prediction is often the most useful result in the room.</p>
+      <p>Expect a loud, messy classroom with plenty of experiments that don't work the first time. Bring your questions and your willingness to be wrong.</p>
+      <div class="stats-row">
+        <div><strong>12</strong><span>Years teaching</span></div>
+        <div><strong>40+</strong><span>Students per year in fair</span></div>
+        <div><strong>6</strong><span>Regional awards</span></div>
       </div>
     </div>
   </div>
@@ -500,12 +692,12 @@
 <section id="signup">
   <div class="container">
     <div class="signup reveal">
-      <h2>Ready to start exploring?</h2>
-      <p>Enroll today and receive the supply list and first-week reading.</p>
+      <h2>Start your first investigation.</h2>
+      <p>Enroll now to receive the supply list and a short pre-course reading.</p>
       <form id="signupForm">
         <input type="text" placeholder="Student name" required>
         <input type="email" placeholder="Parent or student email" required>
-        <button type="submit" class="btn btn-primary">Enroll Now</button>
+        <button type="submit" class="btn btn-primary">Enroll</button>
       </form>
       <div class="form-msg" id="formMsg"></div>
     </div>
@@ -514,88 +706,54 @@
 
 <footer>
   <div class="container">
-    <div>© 2026 Intro to Science · Room 214</div>
-    <div>Questions? Email scifair@yourschool.edu</div>
+    <div>Intro to Science · Room 214</div>
+    <div>scifair@yourschool.edu</div>
   </div>
 </footer>
 
 <script>
-  /* Particle background */
-  const canvas = document.getElementById("particles");
-  const ctx = canvas.getContext("2d");
-  let particles = [];
-
-  function resize() {
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    particles = Array.from({ length: 70 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: Math.random() * 2 + 0.5,
-      c: ["#00e5c3", "#a855f7", "#ff8a3d"][Math.floor(Math.random() * 3)]
-    }));
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.c;
-      ctx.fill();
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 120) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(0,229,195,${0.15 * (1 - d / 120)})`;
-          ctx.stroke();
-        }
-      }
-    });
-    requestAnimationFrame(animate);
-  }
-  animate();
-
   /* Scroll reveal */
-  const observer = new IntersectionObserver(entries => {
+  const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add("visible");
-        observer.unobserve(e.target);
+        io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-  /* Lab difficulty meters animate when visible */
-  const meterObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll("span[data-level]").forEach(s => {
-          s.style.width = s.dataset.level + "%";
-        });
-        meterObserver.unobserve(e.target);
-      }
+  /* Cursor glow on tiles */
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("pointermove", e => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      tile.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
-  }, { threshold: 0.5 });
-  document.querySelectorAll(".lab").forEach(el => meterObserver.observe(el));
+  });
 
-  /* Signup form (front-end only) */
+  /* Countdown to first day of class */
+  const target = new Date("2027-01-11T09:15:00");
+  function tick() {
+    const diff = Math.max(0, target - new Date());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    document.getElementById("d").textContent = String(d).padStart(2, "0");
+    document.getElementById("h").textContent = String(h).padStart(2, "0");
+    document.getElementById("m").textContent = String(m).padStart(2, "0");
+    document.getElementById("s").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Signup (front-end only) */
   document.getElementById("signupForm").addEventListener("submit", e => {
     e.preventDefault();
     const name = e.target.querySelector("input[type=text]").value.trim();
     document.getElementById("formMsg").textContent =
-      `Thanks, ${name}! Check your inbox for the supply list.`;
+      `Thanks, ${name}. Your supply list is on its way.`;
     e.target.reset();
   });
 </script>
