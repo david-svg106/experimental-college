@@ -237,19 +237,40 @@
 </div>
  --> 
     
-
-       <div class="media-label">SFSU FogCam Live Feed</div>
-            <div style="width: 100%; aspect-ratio: 4 / 3;">
-  <iframe
-    src="https://fogcam.org/"
-    title="FogCam"
-    style="width: 100%; height: 100%; border: 0;"
-    loading="lazy">
-  </iframe>
-</div>
         <div class="scan-overlay">
           <div class="scan-line"></div>
         </div>
+    <style>
+        .fogcam-container {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .fogcam-image {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .fogcam-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+        }
+    </style>
+<body>
+    <div class="fogcam-container">
+        <h2>Live Fogcam Image</h2>
+        <img
+            src="https://fogcam.org/fogcam.jpg"
+            alt="Live Fogcam Image"
+            class="fogcam-image"
+            onerror="this.src='https://fogcam.org/static/fallback.jpg'"
+        >
+        <p class="fogcam-caption">Image from <a href="https://fogcam.org" target="_blank">fogcam.org</a></p>
+    </div>
+</body>
+        
         <div class="scan-text"><span></span> SCANNING</div>
         <div class="scan-coords">
           LAT 37°43'22.6"N<br>
