@@ -6,52 +6,78 @@
   
     
     <title>EXCO SP27 Catalog</title>
-    <style>
-            
-        .content {
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #171717;
-            color: #ffffff;
-        }
-        h2 {
-            color: #ffffff;
-            border-bottom: 2px solid #F54927;
-            padding-bottom: 5px;
-        }
-        section {
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #333333;
+  <style>
+    /* Global layout */
+    body {
+        margin: 0;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        background-color: #171717;          /* dark background */
+        color: #f0f0f0;                     /* light text */
+    }
 
- body { margin: 0; font-family: Arial, sans-serif; }
+    .content {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    /* Header */
+    h1 {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #F54927;                     /* primary accent */
+        margin-bottom: 1rem;
+    }
+
+    /* Navbar */
     .navbar {
-      background-color: #333;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
+        background-color: #333;
+        display: flex;
+        justify-content: center;
+        padding: 0.5rem 0;
     }
     .navbar a {
-      color: #fff;
-      padding: 14px 20px;
-      text-decoration: none;
-      text-align: center;
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        text-decoration: none;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
     }
     .navbar a:hover {
-      background-color: #575757;
+        background-color: #575757;
     }
 
-            
-        }
-    </style>
+    /* Sections (course cards) */
+    section {
+        background: #222;                    /* slightly lighter than body */
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border-left: 4px solid #F54927;      /* accent stripe */
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        margin-top: 0;
+        font-size: 1.8rem;
+        color: #F54927;
+        border: none;
+    }
+
+    p {
+        margin: 0.75rem 0 0;
+        font-size: 1rem;
+        color: #ddd;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {
+        h1 { font-size: 2rem; }
+        h2 { font-size: 1.5rem; }
+        .navbar a { padding: 0.5rem 1rem; }
+    }
+</style>
 </head>
 <body style: "background_color: #F54927;">
 
