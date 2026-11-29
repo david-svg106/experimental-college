@@ -117,8 +117,8 @@
          <!-- SECTION 3: THE LIVE-FEED -->
     <div class="live-feed-zone reveal" id="feed">
       <div class="live-feed-header">
-        <div class="live-feed-title"><span class="live-dot"></span> Live Event Stream</div>
-        <div class="live-feed-count">148 events / last 60s</div>
+        <div class="live-feed-title"><span class="live-dot"></span> Live News</div>
+        <div class="live-feed-count">7 events / Next 100</div>
       </div>
       <ul class="live-feed-list">
         <li class="live-feed-item">
@@ -166,6 +166,60 @@
       </ul>
     </div>
 
+
+         <!-- SECTION 3.5: THE NEWS -->
+    <div class="live-feed-zone reveal" id="feed">
+      <div class="live-feed-header">
+        <div class="live-feed-title"><span class="live-dot"></span> Live News Stories</div>
+        <div class="live-feed-count">7 Stories / Past 7 Days </div>
+      </div>
+      <ul class="live-feed-list">
+        <li class="live-feed-item">
+          <span class="feed-time">09:42:18</span>
+          <span class="feed-event">Deployment completed <code>v4.7.2</code></span>
+          <span class="feed-source">ci/deploy</span>
+          <span class="feed-status ok">SUCCESS</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:41:55</span>
+          <span class="feed-event">SSL certificate renewed for <code>*.neoncarbon.io</code></span>
+          <span class="feed-source">certbot</span>
+          <span class="feed-status ok">RENEWED</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:41:32</span>
+          <span class="feed-event">Anomaly detected — Frankfurt node <code>FRA-07</code> latency spike</span>
+          <span class="feed-source">monitor/eu</span>
+          <span class="feed-status warn">WARNING</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:40:47</span>
+          <span class="feed-event">Auto-scaling triggered — <code>+3 pods</code> in us-east cluster</span>
+          <span class="feed-source">k8s/hpa</span>
+          <span class="feed-status ok">SCALED</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:39:58</span>
+          <span class="feed-event">Rate limit exceeded for API key <code>sk_***f9e2</code></span>
+          <span class="feed-source">gateway</span>
+          <span class="feed-status err">BLOCKED</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:38:14</span>
+          <span class="feed-event">Database failover test passed — <code>replica-03</code> promoted</span>
+          <span class="feed-source">rds/failover</span>
+          <span class="feed-status ok">VERIFIED</span>
+        </li>
+        <li class="live-feed-item">
+          <span class="feed-time">09:37:02</span>
+          <span class="feed-event">Storage tier migration — 12TB moved to <code>glacier</code></span>
+          <span class="feed-source">s3/lifecycle</span>
+          <span class="feed-status ok">COMPLETE</span>
+        </li>
+      </ul>
+    </div>
+
+      
     <!-- SECTION 4: MEDIA FRAGMENT -->
     <div class="media-zone reveal" id="media" >
 
