@@ -921,6 +921,35 @@ body::after {
   color: var(--white-dim);
 }
 
+.media-zone {
+  position: relative;
+  width: 100%;
+  height: 400px; /* Adjust as needed */
+  overflow: hidden;
+}
+
+.fogcam-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.fogcam-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(2px); /* Optional: adds a slight blur effect */
+}
+
+.scan-overlay, .scan-text, .scan-coords, .media-play-icon,
+.media-bar, .media-bar-meta {
+  position: relative;
+  z-index: 1;
+}
+
 /* ═══════════════════════════════════════════════
    SECTION 5: THE VAULT CARD (Flagship Download)
    ═══════════════════════════════════════════════ */
