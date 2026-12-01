@@ -1,1 +1,215 @@
-2
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Course Page</title>
+  <style>
+    :root{
+      --bg:#0a0a0a;
+      --panel:#111;
+      --line:#262626;
+      --text:#f4f4f4;
+      --muted:#a7a7a7;
+      --accent:#8d6bff;
+      --accent2:#39c6ff;
+      --max:1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        linear-gradient(180deg, #060606 0%, var(--bg) 100%);
+      color:var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .page{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:32px 20px 48px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:24px;
+      border:1px solid var(--line);
+      background: #0e0e0e;
+    }
+
+    .hero-main{
+      padding:34px;
+      border-right:1px solid var(--line);
+    }
+
+    .eyebrow{
+      display:inline-block;
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--accent2);
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2.2rem, 5vw, 4.3rem);
+      line-height:1;
+      letter-spacing:-.04em;
+      max-width:12ch;
+    }
+
+    .summary{
+      margin:18px 0 0;
+      max-width:60ch;
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.7;
+    }
+
+    .hero-side{
+      padding:34px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .meta{
+      display:grid;
+      gap:14px;
+    }
+
+    .meta-item{
+      padding:16px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .meta-item:last-child{border-bottom:none}
+
+    .label{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+
+    .value{
+      font-size:1.05rem;
+      font-weight:700;
+    }
+
+    .accent{
+      color:var(--accent);
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap:24px;
+      margin-top:24px;
+    }
+
+    .box{
+      border:1px solid var(--line);
+      background:var(--panel);
+      padding:26px;
+    }
+
+    .box h2{
+      margin:0 0 12px;
+      font-size:12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color:var(--accent);
+    }
+
+    .box p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .stack{
+      display:grid;
+      gap:16px;
+    }
+
+    .rule{
+      height:1px;
+      background:var(--line);
+      margin:22px 0;
+    }
+
+    .footer-note{
+      color:var(--muted);
+      font-size:.9rem;
+      margin-top:18px;
+    }
+
+    @media (max-width: 860px){
+      .hero, .content{grid-template-columns:1fr;}
+      .hero-main{border-right:none;border-bottom:1px solid var(--line);}
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="eyebrow">University Course</div>
+        <h1>Introduction to Digital Design</h1>
+        <p class="summary">
+          A practical, polished course focused on design fundamentals, visual hierarchy, typography, and modern digital communication.
+        </p>
+      </div>
+
+      <aside class="hero-side">
+        <div class="meta">
+          <div class="meta-item">
+            <div class="label">Time</div>
+            <div class="value">2:00 PM – 3:15 PM</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Days</div>
+            <div class="value">Monday / Wednesday / Friday</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Format</div>
+            <div class="value">Hybrid</div>
+          </div>
+          <div class="meta-item">
+            <div class="label">Building / Room</div>
+            <div class="value">Arts Building, Room 204</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="content">
+      <div class="box">
+        <h2>Course</h2>
+        <p><span class="accent">Title:</span> Introduction to Digital Design</p>
+        <div class="rule"></div>
+        <p><span class="accent">Level:</span> University</p>
+      </div>
+
+      <div class="box">
+        <h2>Description</h2>
+        <p>
+          This course introduces students to the core principles of digital design for academic and professional work.
+          Topics include composition, contrast, spacing, typography, layout, accessibility, and effective screen-based
+          presentation. The course emphasizes clarity, refinement, and practical visual communication.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Edit only the text inside the page to customize it.
+    </div>
+  </main>
+</body>
+</html>
