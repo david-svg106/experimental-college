@@ -1,0 +1,93 @@
+/* Styles used only on screens 768px wide or smaller. */
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+.nav-container {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
+
+.nav-logo {
+  font-size: 1.1rem;
+}
+
+.nav-menu {
+  gap: 0.5rem 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-block;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+}
+
+.main-container {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin: 12px;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 8vw, 2.2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  line-height: 1.55;
+}
+
+/* Tables keep their columns readable, but can be swiped horizontally. */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.index-table,
+.resource-table {
+  min-width: 600px;
+}
+
+.index-table th,
+.resource-table th,
+.index-table td,
+.resource-table td {
+  padding: 9px 12px;
+}
+
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+  max-width: 100%;
+}
