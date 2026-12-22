@@ -10,7 +10,7 @@ Disallow: /
 
 # Open AI
 User-agent: GPTBot
-Disallow: /
+Allow: /
 
 User-agent: OAI-SearchBot
 Allow: /
