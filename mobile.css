@@ -1,61 +1,67 @@
 /* Styles used only on screens 768px wide or smaller. */
 @media (max-width: 768px) {
-    .hero {
-        margin: 0 12px;
-        padding: 55px 20px;
-    }
+  .hero {
+    margin: 0 12px;
+    padding: 55px 20px;
+  }
 
-    .hero h1 {
-        font-size: 3rem;
-    }
+  .hero h1 {
+    font-size: 3rem;
+  }
 
-    .hero p {
-        font-size: 1rem;
-    }
+  .hero p {
+    font-size: 1rem;
+  }
 
-    .hero-buttons {
-        flex-direction: column;
-        align-items: stretch;
-    }
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-    .hero-button {
-        text-align: center;
-    }
+  .hero-button {
+    text-align: center;
+  }
 
-    .classic-home .main-container {
-        margin: 12px;
-        padding: 16px;
-    }
+  .classic-home .main-container {
+    margin: 12px;
+    padding: 16px;
+  }
 
-    .nav-container {
-        align-items: center;
-        flex-direction: column;
-        gap: 12px;
-        padding: 14px 16px;
-        text-align: center;
-    }
+  .nav-container {
+    align-items: center;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    text-align: center;
+  }
 
-    .nav-menu {
-        justify-content: center;
-        gap: 8px 16px;
-        flex-wrap: wrap;
-    }
+  .nav-menu {
+    justify-content: center;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+  }
 
-    .nav-link {
-        font-size: 0.9rem;
-    }
-    
-    html {
-      overflow-x: hidden;
-    }
-    
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      font-size: 16px;
-    }
-    
-    /* .nav-container {
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  html {
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    font-size: 16px;
+  }
+
+  /* .nav-container {
       align-items: stretch;
       flex-direction: column;
       gap: 0.75rem;
@@ -88,56 +94,57 @@
       border-radius: 8px;
     }
       */
-    
-    h1 {
-      font-size: clamp(1.6rem, 8vw, 2.2rem);
-      line-height: 1.15;
-      overflow-wrap: anywhere;
-    }
-    
-    h2 {
-      font-size: 1.5rem;
-      line-height: 1.2;
-    }
-    
-    h3 {
-      font-size: 1.2rem;
-    }
-    
-    p {
-      line-height: 1.55;
-    }
-    
-    /* Tables keep their columns readable, but can be swiped horizontally. */
-    .table-wrap {
-      max-width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    
-    .index-table,
-    .resource-table {
-      min-width: 600px;
-    }
-    
-    .index-table th,
-    .resource-table th,
-    .index-table td,
-    .resource-table td {
-      padding: 9px 12px;
-    }
-    
-    iframe {
-      display: block;
-      max-width: 100%;
-    }
-    
-    img,
-    video {
-      height: auto;
-      max-width: 100%;
-    }
+
+  h1 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  p {
+    line-height: 1.55;
+  }
+
+  /* Tables keep their columns readable, but can be swiped horizontally. */
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .index-table,
+  .resource-table {
+    min-width: 600px;
+  }
+
+  .index-table th,
+  .resource-table th,
+  .index-table td,
+  .resource-table td {
+    padding: 9px 12px;
+  }
+
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+
+  img,
+  video {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .class-grid {
+    grid-template-columns: 1fr;
 }
-
-
-
+}
