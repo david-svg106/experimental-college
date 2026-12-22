@@ -5,7 +5,7 @@ Tooplate 2165 Neon Carbon
 https://www.tooplate.com/view/2165-neon-carbon
 	
 */
-
+/*
 (function() {
   'use strict';
 
@@ -15,7 +15,7 @@ https://www.tooplate.com/view/2165-neon-carbon
   const mobileLinks = document.querySelectorAll('.mobile-nav a');
   const sidebarIcons = document.querySelectorAll('.sidebar-icon');
 
-  /* ── IntersectionObserver Scroll Reveal ── */
+  / ── IntersectionObserver Scroll Reveal ── /
   const revealEls = document.querySelectorAll('.reveal');
 
   if ('IntersectionObserver' in window) {
@@ -30,7 +30,7 @@ https://www.tooplate.com/view/2165-neon-carbon
 
     revealEls.forEach(function(el) { revealObs.observe(el); });
 
-    /* 3-second safety fallback for iframe previews */
+    / 3-second safety fallback for iframe previews /
     setTimeout(function() {
       revealEls.forEach(function(el) { el.classList.add('visible'); });
     }, 3000);
@@ -38,7 +38,7 @@ https://www.tooplate.com/view/2165-neon-carbon
     revealEls.forEach(function(el) { el.classList.add('visible'); });
   }
 
-  /* ── Active sidebar icon on scroll ── */
+  / ── Active sidebar icon on scroll ── /
   const sectionIds = ['hero', 'cards', 'feed', 'media', 'vault', 'console'];
   const sectionEls = sectionIds.map(function(id) { return document.getElementById(id); }).filter(Boolean);
 
@@ -57,7 +57,7 @@ https://www.tooplate.com/view/2165-neon-carbon
     sectionEls.forEach(function(sec) { sectionObs.observe(sec); });
   }
 
-  /* ── Hamburger ── */
+  / ── Hamburger ── /
   hamburger.addEventListener('click', function() {
     hamburger.classList.toggle('open');
     mobileNav.classList.toggle('open');
@@ -72,7 +72,7 @@ https://www.tooplate.com/view/2165-neon-carbon
     });
   });
 
-  /* ── Smooth scroll for sidebar icon links ── */
+  / ── Smooth scroll for sidebar icon links ── /
   sidebarIcons.forEach(function(icon) {
     icon.addEventListener('click', function(e) {
       var href = this.getAttribute('href');
@@ -84,7 +84,7 @@ https://www.tooplate.com/view/2165-neon-carbon
     });
   });
 
-  /* ── Live uptime counter ── */
+  / ── Live uptime counter ── /
   var uptimeEl = document.getElementById('uptimeCounter');
   var startTime = Date.now();
   setInterval(function() {
@@ -107,3 +107,4 @@ setInterval(updateFogcamImage, 30000);
 updateFogcamImage();
 
 })();
+*/
